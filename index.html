@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f6f4" />
+  <meta name="description" content="A private, explainable machine-learning check for suspicious messages. Your text stays in this browser." />
+  <title>Second Look — Message safety, without the upload</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Second Look home">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="logo.svg" alt="" width="32" height="32" />
+      </span>
+      <span class="brand-name">second look</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#checker">Check a message</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#model-notes">Model notes</a>
+    </nav>
+
+    <div class="privacy-indicator"><span></span> Processed on this device</div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A private message safety check</p>
+        <h1>Before you tap,<br />take a second look.</h1>
+        <p class="hero-description">
+          Paste a suspicious text. Get a clear signal, the wording behind it, and a safer next step.
+          Your message stays right here.
+        </p>
+        <a class="text-link" href="#checker">
+          Check a message
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5" /></svg>
+        </a>
+      </div>
+
+      <aside class="hero-aside" aria-label="How Second Look handles your message">
+        <p class="aside-label">A little more control</p>
+        <div class="principle">
+          <span class="principle-number">01</span>
+          <div><strong>It stays local</strong><p>No account, upload, or external AI service.</p></div>
+        </div>
+        <div class="principle">
+          <span class="principle-number">02</span>
+          <div><strong>You see the reasons</strong><p>Review the language signals behind each result.</p></div>
+        </div>
+        <div class="principle">
+          <span class="principle-number">03</span>
+          <div><strong>You make the call</strong><p>A pattern check is not proof that a sender is genuine.</p></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="checker-section" id="checker" aria-labelledby="checker-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MESSAGE CHECKER <span class="section-index">/ 01</span></p>
+          <h2 id="checker-title">Does this message feel off?</h2>
+        </div>
+        <p>Works with text from SMS, email, and social messages.<br />Links are never opened.</p>
+      </div>
+
+      <div class="checker-grid">
+        <form class="input-panel" id="analysis-form">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">YOUR MESSAGE</p>
+              <h3>Paste it here</h3>
+            </div>
+            <span class="local-tag"><span></span> Local analysis</span>
+          </div>
+
+          <div class="examples">
+            <span class="examples-label">Try an example</span>
+            <button class="example-button" type="button" data-example="delivery">Delivery fee</button>
+            <button class="example-button" type="button" data-example="account">Account alert</button>
+            <button class="example-button" type="button" data-example="everyday">Everyday note</button>
+            <button class="example-button" type="button" data-example="lookalikes">Lookalike domains</button>
+          </div>
+
+          <label class="sr-only" for="message-input">Message to check</label>
+          <textarea id="message-input" name="message" maxlength="5000" placeholder="Paste the message you want to check…" aria-describedby="input-help character-count"></textarea>
+          <div class="input-meta">
+            <p id="input-help">You can remove names or phone numbers first.</p>
+            <span id="character-count">0 / 5000</span>
+          </div>
+          <p class="form-error" id="input-error" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button class="button-primary" type="submit">
+              Check this message
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5" /></svg>
+            </button>
+            <span class="action-note">No message is saved or sent.</span>
+          </div>
+        </form>
+
+        <section class="result-panel" id="result-panel" data-risk="review" aria-labelledby="result-title" aria-live="polite">
+          <h2 class="sr-only" id="result-title">Message analysis result</h2>
+          <div class="result-topline">
+            <p class="panel-kicker">LOCAL MODEL SIGNAL</p>
+            <span class="risk-badge" id="risk-badge">Review</span>
+          </div>
+          <div class="result-score-row">
+            <div class="result-score" id="result-score">--<span>/100</span></div>
+            <p id="result-summary">Choose a sample or paste a message to begin.</p>
+          </div>
+          <div class="signal-track" id="signal-track" role="meter" aria-label="Scam language signal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="signal-fill" id="signal-fill"></div>
+          </div>
+
+          <div class="evidence-block">
+            <p class="evidence-heading">WORDING THAT SHAPED THE RESULT</p>
+            <div class="evidence-list" id="evidence-list">
+              <span class="evidence-empty">Your result and its language cues will appear here.</span>
+            </div>
+          </div>
+
+          <div class="domain-warning" id="domain-warning" hidden>
+            <div class="domain-warning-heading">
+              <span class="domain-warning-mark" aria-hidden="true">!</span>
+              <div>
+                <p class="evidence-heading">POSSIBLE LOOKALIKE DOMAIN</p>
+                <p class="domain-warning-subtitle">The spelling is close to a listed brand domain.</p>
+              </div>
+            </div>
+            <ul class="domain-findings" id="domain-findings"></ul>
+            <p class="domain-warning-note">This is a local spelling comparison, not a live domain or website verification.</p>
+          </div>
+
+          <div class="next-step">
+            <p class="evidence-heading">A SAFER NEXT STEP</p>
+            <p id="next-step-text">If someone is asking for money or a login code, pause and contact them through a number or app you already trust.</p>
+          </div>
+
+          <div class="feedback" id="feedback-box" hidden>
+            <div>
+              <p class="feedback-question">Was this assessment useful?</p>
+              <p class="feedback-caption">Your correction tunes this tab's model only.</p>
+            </div>
+            <div class="feedback-actions">
+              <button type="button" data-feedback="scam">Scam</button>
+              <button type="button" data-feedback="legitimate">Legitimate</button>
+            </div>
+          </div>
+          <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
+        </section>
+      </div>
+      <p class="disclaimer">A language-pattern estimate, not a guarantee. Second Look cannot verify who sent a message or whether a link is safe.</p>
+    </section>
+
+    <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A SIMPLE ROUTINE <span class="section-index">/ 02</span></p>
+          <h2 id="how-title">Pause. Check. Decide.</h2>
+        </div>
+        <p>Designed for the moment when a message is trying to rush you.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step">
+          <span class="step-number">01</span>
+          <h3>Bring the text</h3>
+          <p>Copy the wording into Second Look. There is no inbox connection and no need to include personal details.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">02</span>
+          <h3>See what stands out</h3>
+          <p>A small Naive Bayes model compares its language with synthetic examples and shows the strongest contributing phrases.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">03</span>
+          <h3>Verify another way</h3>
+          <p>Do not use links or phone numbers in a message you distrust. Open the official app or contact the sender independently.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="model-section" id="model-notes" aria-labelledby="model-title">
+      <div class="model-intro">
+        <p class="eyebrow">WHAT'S UNDER THE HOOD <span class="section-index">/ 03</span></p>
+        <h2 id="model-title">Machine learning you can inspect.</h2>
+        <p>
+          Second Look trains a multinomial Naive Bayes text classifier in your browser.
+          A separate local spelling check compares link domains with a short, visible reference list.
+        </p>
+      </div>
+      <div class="model-facts">
+        <div class="model-fact">
+          <span class="fact-marker"></span>
+          <div><strong>Runs in this tab</strong><p>No model API, analytics, or external service is used.</p></div>
+        </div>
+        <div class="model-fact">
+          <span class="fact-marker"></span>
+          <div><strong>Shows its working</strong><p>Evidence phrases and possible brand-domain lookalikes are shown separately.</p></div>
+        </div>
+        <div class="model-fact">
+          <span class="fact-marker"></span>
+          <div><strong>Reference domains</strong><p>Microsoft, Google, Apple, PayPal, Zásilkovna, and DHL. The list is not exhaustive.</p></div>
+        </div>
+        <div class="model-fact">
+          <span class="fact-marker"></span>
+          <div><strong>Not a sender verifier</strong><p>The model can miss scams or flag ordinary wording. Verify urgent requests independently.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#top">second look</a>
+    <span>Private by design. Made for SLAY HACKS 2026.</span>
+    <a href="#top" class="back-to-top">Back to top ↑</a>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
